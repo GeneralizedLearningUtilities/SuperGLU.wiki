@@ -17,12 +17,15 @@ When you open this page, it will have three main states, from the standpoint of 
 1. `Heartbeat` Messages - Monitoring that the child page has not failed or broken during the activity, by monitoring a heartbeat message. 
 1. `Completed` Message - Receiving a message that the child page activity is `Completed` and has some score.
 
+### State 1: Loading Child Activity Frame
 You should now see a page that looks like:
 ![Waiting for Activity to Finish](http://s5.postimg.org/mr34yav13/Super_GLU_Waiting_For_Activity.png)
 
+### State 2: Activity in Progress and Waiting for Completed Score
 There is actually a loading screen that is shown before this, but it typically goes so quickly that you will not see it.  It looks as followed (may look slightly different from your version):
 ![Waiting to Load](http://s5.postimg.org/olfzg1i1j/Super_GLU_Loading_Page.png)
 
+### State 3: Activity Completed and Score Submitted
 You can change the score and press the button, which will submit the score. The page should then look like:
 ![Activity Done and Score Displayed](http://s5.postimg.org/bg0h9xo5z/Super_GLU_Done_Activity.png)
 

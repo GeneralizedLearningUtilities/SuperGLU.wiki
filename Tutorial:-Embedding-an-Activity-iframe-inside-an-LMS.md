@@ -38,6 +38,7 @@ Two services are called during this function. One sends a score and one shuts of
 
 ### Submitting a Score
 The first one sends the score out, so that it can be recorded.  This is done using a function on a simple custom service for the frame, the SimpleActivityService class.  It has a function:
+
     self.sendCompletedMessage = function sendCompletedMessage(score){
         var actor = getParameterByName('student'),
             itemId = window.location.protocol + window.location.pathname,

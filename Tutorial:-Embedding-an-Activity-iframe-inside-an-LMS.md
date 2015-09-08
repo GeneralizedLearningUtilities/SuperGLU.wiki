@@ -7,7 +7,9 @@ This tutorial covers a few topics:
 * [Rationale for this Example](#rationale-for-this-example)
 
 Skills Needed: Basic HTML and JavaScript proficiency
+
 Hardware Needed for Tutorial: None
+
 Hardware Needed for Real-Life Use: A web server able to host static files for HTML and JavaScript (e.g., even a DropBox 'public' folder which can host an HTML file will work)
 
 ## Running and Understanding the Example
@@ -78,7 +80,7 @@ In practice, this should only be called after your activity content (not just th
 From the standpoint of a parent page letting many different activities try to run on it, there are important issues related to detecting if a page has frozen or is otherwise having problems. A `heartbeat` is a regular signal that is sent out by a service that lets other services know that it is still alive. Services to do this are provided and can be used as-is.  The heartbeat starts after the window is fully loaded, by: `HEARTBEAT_SERVICE.start();`. Turning off the heartbeat is good practice to do if the page fails or if it is completed.  While the parent page should respond to other signals first, it is a good fallback. `HEARTBEAT_SERVICE.stop();` stops the heartbeat.
 
 ### Submitting a Score
-The first one sends the score out, so that it can be recorded.  This is done using a function on a simple custom service for the frame, the SimpleActivityService class.  It has a function:
+The last message type sends a score so that it can be recorded.  This is done using a function on a simple custom service for the frame, the SimpleActivityService class.  It has a function:
 
     self.sendCompletedMessage = function sendCompletedMessage(score){
         var actor = getParameterByName('student'),

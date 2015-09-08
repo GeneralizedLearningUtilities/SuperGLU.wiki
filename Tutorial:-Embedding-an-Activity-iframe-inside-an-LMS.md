@@ -22,7 +22,7 @@ There is actually a loading screen that is shown before this, but it typically g
 ![Waiting to Load](http://postimg.org/image/kwlp2timr/)
 
 You can change the score and press the button, which will submit the score. The page should then look like:
-![Activity Done and Score Displayed](http://postimg.org/image/eue2cbu6r/)
+![Activity Done and Score Displayed](http://s5.postimg.org/vku1fehzr/Super_GLU_Done_Activity.png)
 
 You have now submitted a score from the internal frame, based on your behavior.  I hope you gave yourself a good score, because this will go on your permanent record! Just kidding. Actually, because the Parent.html page has no server associated with it, this score is not recorded. In a real life application, the LMS or other learning environment would log this score in their database for later display and analysis.
 

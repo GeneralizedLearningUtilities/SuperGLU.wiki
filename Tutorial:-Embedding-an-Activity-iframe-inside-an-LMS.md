@@ -114,7 +114,7 @@ It is not hard to adapt this to other systems. A key part of using this in real 
 
 ### Libraries and Integration
 In general, the reference implementation is meant to be fairly straightforward to drop in to an existing HTML page that you control.  The following elements should be paid attention to.
-* JavaScript: You should be able to copy and paste the JavaScript imports and `<script>` declarations into any existing HTML page. 
+* JavaScript: You should be able to copy and paste the JavaScript imports and `<script>` declarations into any existing HTML page.  Assuming that you are running your HTML page on a server, you will need to host the JavaScript files and update your paths to those files so that they load properly.
 * HTML: You can also safely delete or omit any of the existing HTML in the `<body>` tags.  
 * `onClickTheOnlyButton`: You will want to remove the `onClickTheOnlyButton` function and replace it with your own function and associated event that calls this (e.g., when an activity completes)
 * `calculateScore`: This function will need to be replaced with a function that calculates an actual score for the learner, based on their performance on the activity. This should return a float value in [0,1], or `null` if no valid score could be calculated.
@@ -141,6 +141,18 @@ The Parent page needs to know what to call the child page (and vice versa). By d
 The standard practice for this implementation is to assign frame names using a top-down approach, where the top parent frame assigns its own name using `window.name` (e.g.,  `window.name = "Some Parent Name"` and assigns a name to each child iframe that is opened inside of it (e.g., `<iframe name = "Child 1 Name" src="www.child1frame.com"/>). These names are then intended to be used to initialize the PostMessageGateway objects.
 
 The `PostMessageGateway` on each page is the actual gateway where each service sends and receives its messages.  The `PostMessageGatewayStub` on each page represents the gateway on the _other page_ that it cannot directly contact. So then, the parent page knows about a PostMessageGatewayStub whose ID is "ActivityFrame". When a message arrives from a frame and the postMessage senderId is marked as "ActivityFrame", it then knows where that message came from.  By naming the iframe "ActivityFrame" when it is created, the parent knows what to call the `PostMessageGatewayStub` instance that is a placeholder for that frame (because it named it). Likewise, the child frame knows to name its `PostMessageGateway` instance for that frame (because it can check its own frame name).  This process is expected to occur only once, when the frames are created, after which the names are expected to remain the same.  With that said, the names for PostMessageGateway objects do not need to be the same as their frame names, so long as the stubs and their actual counterparts have the same name. This is merely a convenience to make the system work with minimal configuration.
+
+### Testing the Child Frame
+Assuming that your child frame implements the reference implementation that you are testing on, you should be able to modify the parent frame to point to your child frame. This can be done by altering the parent frame link to in ParentPage.html, by changing the line:
+
+     childFrameElement.src = "ChildWindow.html?student=StudentId&class=ClassId&group=GroupId&referrerId=ReferrerGUID";
+
+You can change the URL parameters and the child window link to any weblink.  This can be done regardless of if the ParentPage.html is opened on a local machine or is hosted on a remote server.  However, you will typically want your child page to be hosted on a real server so that it can be reached by whatever LMS wants to use it.  For example, you might instead replace this with:
+
+    childFrameElement.src = "www.SomeExampleWebsite.com/ChildWindow.html?p1=123456&p2=234567&p3=34567" + 
+                            "&p4=45678&p5=56789&p6=67890&p7=Fred";
+
+If you were implementing your child page example on a server that used different URL parameters.  Obviously, this assumes that you have modified the reference implementations to match these parameters, but those changes should be very small, relatively speaking.
 
 ## Rationale for this Example
 A common issue for learning management systems (LMS) and other learning environments is that it is hard to embed arbitrary web resources whose scores and behavior feeds back into the larger record of the learner's progress.  The original solutions to this problem developed standards such as the ADL SCORM and IMS Global Common Cartridge formats, which essentially allowed an LMS to act as a "web player" for the object. Given the relative non-standardization browsers for JavaScript and HTML in the early 2000's, it could be argued that approach made sense at that time. Unfortunately, these approaches struggled significantly to accommodate adaptive or highly-dynamic content meaningfully (e.g., intelligent tutoring systems and simulations).

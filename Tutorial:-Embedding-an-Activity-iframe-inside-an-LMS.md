@@ -120,7 +120,9 @@ In general, the reference implementation is meant to be fairly straightforward t
 * 'calculateScore`: This function will need to be replaced with a function that calculates an actual score for the learner, based on their performance on the activity. This should return a float value in [0,1], or `null` if no valid score could be calculated.
 
 ### Frame Name
-The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While this is not absolutely necessary, depending on the Parent configuration, this should be considered as an important consideration to ensure that messages are processed properly by the parent.
+The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While this is not absolutely necessary, depending on the Parent configuration, this should be considered as an important consideration to ensure that messages are processed properly by the parent. 
+
+To note, this does not have to be the actual `name` attribute for the frame, so long as the `PostMessageGateway` and matching `PostMessageGatewayStub` on the other page have the same name.  The `PostMessageGateway` on each page is the actual gateway where each service sends and receives its messages.  The `PostMessageGatewayStub` on each page represents the gateway on the _other page_ that it cannot directly contact. So then, the parent page knows about a PostMessageGatewayStub whose ID is "ActivityFrame". When a message arrives from a frame and the postMessage senderId is marked as "ActivityFrame", it then knows where that message came from.
 
 ### URL Parameters
 You will need URL parameters that, at a minimum, give you a unique ID or other name for the student.  This is required to fill in the `actor` for the  `Completed` message. You will need to find the parameter name used for the student and use it to replace the `"student"` string in the following line:

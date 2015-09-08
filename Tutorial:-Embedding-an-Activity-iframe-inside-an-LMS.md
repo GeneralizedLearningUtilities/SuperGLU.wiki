@@ -1,9 +1,9 @@
 A common case where the functionality of the SuperGLU library is to allow many different iframes to be embedded as activities into a single learning system, such as a learning management system (LMS). This shows a two-frame example of this functionality, which can be quickly adapted by someone with some basic skills in HTML and JavaScript.
-
-* [Running and Understanding the Example](#Running-and-Understanding-the-Example)
-* [Messages Sent by the Child Frame](#Messages Sent by the Child Frame)
-* [Rationale for this Example](#Rationale for this Example)
-* [Setting up a Real-Life Child Activity](#Setting up a Real-Life Child Activity)
+https://github.com/GeneralizedLearningUtilities/SuperGLU/wiki/Tutorial:-Embedding-an-Activity-iframe-inside-an-LMS#
+* [Running and Understanding the Example](#running-and-understanding-the-example)
+* [Messages Sent by the Child Frame](#messages-sent-by-the-child-frame)
+* [Setting up a Real-Life Child Activity](#setting-up-a-real-life-child activity)
+* [Rationale for this Example](#rationale-for-this-example)
 
 Skills Needed: Basic HTML and JavaScript proficiency
 Hardware Needed for Tutorial: None

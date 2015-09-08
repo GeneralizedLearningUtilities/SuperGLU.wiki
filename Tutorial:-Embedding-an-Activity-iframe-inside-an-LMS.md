@@ -17,7 +17,7 @@ This example can be tested easily.  First, download the source code from the GIT
 2. Navigate to <download location>/SuperGLU/Examples/SimpleParentChildHTML
 3. Open "ParentPage.html"
 
-When you open this page, it will have three main states, from the standpoint of the Parent page.  These states are each associated with a specific message:
+When you open this page, it will have three main states, from the standpoint of the Parent page.  The smaller frame seen in the page is ChildPage.html, which was opened with certain URL parameters.  These states are each associated with a specific message:
 
 1. `Loaded` Message - Waiting for the child page activity to be `Loaded`
 1. `Heartbeat` Messages - Monitoring that the child page has not failed or broken during the activity, by monitoring a heartbeat message. 

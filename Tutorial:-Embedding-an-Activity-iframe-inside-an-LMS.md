@@ -129,9 +129,9 @@ You will also want to add any extra URL parameters that might be important to re
 Likewise, you will want to delete any lines that store context taken using `getParameterByName` that will never be part of your child activity URL. Finally, if you are already using libraries that can retrieve URL parameters (e.g., jquery and others), you may wish to use those instead of the simple getParameterByName function provided.
 
 ### Messages and Triggers
-The three message types (Loaded, Heartbeat, and Completed). are noted above.  However, the generic messaging format can send a variety of messages that other services may wish to transmit or consume. For those messages, you will need to consult system/service-specific documentation.
+The three message types (`Loaded`, `Heartbeat`, and `Completed`) are noted above.  However, the generic messaging format can send a variety of messages that other services may wish to transmit or consume. For those messages, you will need to consult system/service-specific documentation.
 
-In either case, for your Child frame, you will need to hook in the correct times for the `Loaded' and `Completed` messages to be sent.  Using the linked reference implementation, you can continue to send this at the end of the window.onload function, in many cases. 
+In either case, for your Child frame, you will need to hook in the correct times for the `Loaded` and `Completed` messages to be sent.  Using the linked reference implementation, you can continue to send this at the end of the window.onload function, in many cases. 
 
 ## Rationale for this Example
 A common issue for learning management systems (LMS) and other learning environments is that it is hard to embed arbitrary web resources whose scores and behavior feeds back into the larger record of the learner's progress.  The original solutions to this problem developed standards such as the ADL SCORM and IMS Global Common Cartridge formats, which essentially allowed an LMS to act as a "web player" for the object. Given the relative non-standardization browsers for JavaScript and HTML in the early 2000's, it could be argued that approach made sense at that time. Unfortunately, these approaches struggled significantly to accommodate adaptive or highly-dynamic content meaningfully (e.g., intelligent tutoring systems and simulations).

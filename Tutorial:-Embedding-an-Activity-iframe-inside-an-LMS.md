@@ -15,7 +15,7 @@ This example can be tested easily.  First, download the source code from the GIT
 
 1. Download the source code as a <a href="https://github.com/GeneralizedLearningUtilities/SuperGLU/archive/master.zip">zip file</a> or through a git pull.
 2. Navigate to <download location>/SuperGLU/Examples/SimpleParentChildHTML
-3. Open "Parent.html"
+3. Open "ParentPage.html"
 
 When you open this page, it will have three main states, from the standpoint of the Parent page.  These states are each associated with a specific message:
 
@@ -35,7 +35,7 @@ There is actually a loading screen that is shown before this, but it typically g
 You can change the score and press the button, which will submit the score. The page should then look like:
 ![Activity Done and Score Displayed](http://s5.postimg.org/bg0h9xo5z/Super_GLU_Done_Activity.png)
 
-You have now submitted a score from the internal frame, based on your behavior.  I hope you gave yourself a good score, because this will go on your permanent record! Just kidding. Actually, because the Parent.html page has no server associated with it, this score is not recorded. In a real life application, the LMS or other learning environment would log this score in their database for later display and analysis.
+You have now submitted a score from the internal frame, based on your behavior.  I hope you gave yourself a good score, because this will go on your permanent record! Just kidding. Actually, because the ParentPage.html page has no server associated with it, this score is not recorded. In a real life application, the LMS or other learning environment would log this score in their database for later display and analysis.
 
 Clicking the button calls: 
 

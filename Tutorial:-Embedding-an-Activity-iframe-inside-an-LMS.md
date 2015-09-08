@@ -34,7 +34,33 @@ Clicking the button calls:
         SIMPLE_ACTIVITY_SERVICE.sendCompletedMessage(score);
         HEARTBEAT_SERVICE.stop();
     };
-Two services are called during this function. One sends a score and one shuts off the heartbeat for the activity, indicating that it is done.
+Two services are called during this function (`SIMPLE_ACTIVITY_SERVICE` and `HEARTBEAT_SERVICE`). One sends a score and one shuts off the heartbeat for the activity, indicating that it is done.  The `SIMPLE_ACTIVITY_SERVICE` is also responsible for sending the `Loaded` message.
+
+## Messages Sent by the Child Frame
+The child frame is responsible for sending three types of messages, as noted earlier.  These are each essential for working properly with the parent frame.
+
+### Sending a Loaded Message
+First, the child page needs to send a `Loaded` message so that the parent knows that the child activity is working and that the student can start on it.  This is done by:
+    
+    window.onload = function(){
+        SIMPLE_ACTIVITY_SERVICE.sendLoadedMessage();
+    };
+
+Under the hood, this sends a simple message that looks like:
+
+      var msg = SuperGLU.Messaging.Message(FRAME_NAME, LOADED_VERB, window.location.href, true);
+      self.sendMessage(msg);
+
+This message is in the form:
+* actor (str): FRAME_NAME is the name of the current frame or gateway (e.g., whatever you want this page to be referred to as). 
+* verb (str): The LOADED_VERB is the text "Loaded"
+* object (str): The URL of the child page
+* result (bool): Returns true that the page has loaded. Alternatively, could return false if it failed to load.
+
+In practice, this should only be called after your activity content (not just the page) is loaded.  After all, if something could still fail to load and stop a user from trying your content, you want the parent page to be able to help the user go somewhere else.  So try to put this at the end of the window.onload function and any parts of your page that need to load for it to work right.
+
+### Sending a Heartbeat Message
+From the standpoint of a parent page letting many different activities try to run on it, there are important issues related to detecting if a page has frozen or is otherwise having problems. A `heartbeat` is a regular signal that is sent out by a service that lets other services know that it is still alive. Services to do this are provided and can be used as-is.  The heartbeat starts after the window is fully loaded, by: `HEARTBEAT_SERVICE.start();`. Turning off the heartbeat is good practice to do if the page fails or if it is completed.  While the parent page should respond to other signals first, it is a good fallback. `HEARTBEAT_SERVICE.stop();` stops the heartbeat.
 
 ### Submitting a Score
 The first one sends the score out, so that it can be recorded.  This is done using a function on a simple custom service for the frame, the SimpleActivityService class.  It has a function:
@@ -62,15 +88,30 @@ This function creates a message with the score (`SuperGLU.Messaging.Message`), a
 
 The item identifier could be anything appropriate to link to that activity (i.e., not just an href). We have the extra context fields in a dictionary to include all sorts of other useful data.  Other popular things to send along things like the browser type (JavaScript: `navigator.UserAgent`) or a session unique ID.  Timestamps are already added automatically to every message, so you know when the message was created. It is the responsibility of destination services to record when they received those messages, if that is important.
 
-In this example, we have taken much of the information from the URL parameters.  These parameters are contained in the weblink that is used to open the 
+In this example, we have taken much of the information from the URL parameters.  These parameters are contained in the weblink, such as "MyLink?urlParam1=Value1&urlParam2=Value2" (where the URL parameters are `urlParam1` and `urlParam2`, whose values are `Value1` and `Value2`, respectively). This is an easy way for the parent page to pass some information to the child page, such as a student's name or the number of a problem that the child page should load.  In this example, these parameters are either used as one of the main parts of the message (actor, verb, object, result) or as extra context data for the message. This is a good practice to follow, in case you want to look at this data in a log file data later on.
 
-### Sending a Heartbeat Message
-SIMPLE_ACTIVITY_SERVICE.sendLoadedMessage();
-http://postimg.org/image/gv00jf0yb/
+## Setting up a Real-Life Child Activity
+It is not hard to adapt this to other systems. A key part of using this in real life is to identify the specific needs for the page that will act as the parent.  This includes:
 
-### Sending a Loaded Message
+1. Frame Name: What name is the parent page using to refer to your frame?
+2. URL Parameters: What data they will pass to your page to use?
+3. Messages: Are they looking for the three types of messages outlined here, or are there more?
+4. Message Triggers: What events will cause the `Loaded` and `Completed` messages to be sent?
+5. Scoring: How will your calculate a score for your activity?
 
-# Rationale for this Example
+## Frame Name
+The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While 
+
+## URL Parameters
+You will need URL parameters that, at a minimum, give you a unique ID or other name for the student.  This is required to fill in the `actor` for the  `Completed` message. You will need to find the parameter name used for the student and use it to replace the `"student"` string in the following line:
+
+     actor = getParameterByName('student')
+
+You will also want to add any extra URL parameters that might be important to record as context to the message, such as the lines `context['classId'] = getParameterByName('class');`.  Likewise, you will want to delete any lines that store context taken using `getParameterByName` that will never be part of your child activity URL.
+
+## 
+
+## Rationale for this Example
 A common issue for learning management systems (LMS) and other learning environments is that it is hard to embed arbitrary web resources whose scores and behavior feeds back into the larger record of the learner's progress.  The original solutions to this problem developed standards such as the ADL SCORM and IMS Global Common Cartridge formats, which essentially allowed an LMS to act as a "web player" for the object. Given the relative non-standardization browsers for JavaScript and HTML in the early 2000's, it could be argued that approach made sense at that time. Unfortunately, these approaches struggled significantly to accommodate adaptive or highly-dynamic content meaningfully (e.g., intelligent tutoring systems and simulations).
 
 However, by leveraging HTML5 `postMessage` functionality, it is now possible to embed essentially any web-based resource into an LMS with relatively little modification to the HTML and typically no modification to server-side code for the learning resource.  An example of this kind of functionality is shown in the reference implementation example <a href="https://github.com/GeneralizedLearningUtilities/SuperGLU/tree/master/Examples/SimpleParentChildHTML">Simple Parent-Child HTML</a>.  In this example, the Parent represents an LMS page that opens some arbitrary child activity in an iframe embedded into its main site. This Parent frame waits for certain messages from the child activity to determine if the learner is still working on the activity and their score when they are done.

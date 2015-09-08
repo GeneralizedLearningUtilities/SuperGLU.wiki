@@ -99,17 +99,17 @@ It is not hard to adapt this to other systems. A key part of using this in real 
 4. Message Triggers: What events will cause the `Loaded` and `Completed` messages to be sent?
 5. Scoring: How will your calculate a score for your activity?
 
-## Frame Name
-The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While 
+### Frame Name
+The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While this is not absolutely necessary, depending on the Parent configuration, this should be considered as an important consideration to ensure that messages are processed properly by the parent.
 
-## URL Parameters
+### URL Parameters
 You will need URL parameters that, at a minimum, give you a unique ID or other name for the student.  This is required to fill in the `actor` for the  `Completed` message. You will need to find the parameter name used for the student and use it to replace the `"student"` string in the following line:
 
      actor = getParameterByName('student')
 
 You will also want to add any extra URL parameters that might be important to record as context to the message, such as the lines `context['classId'] = getParameterByName('class');`.  Likewise, you will want to delete any lines that store context taken using `getParameterByName` that will never be part of your child activity URL.
 
-## 
+### Messages
 
 ## Rationale for this Example
 A common issue for learning management systems (LMS) and other learning environments is that it is hard to embed arbitrary web resources whose scores and behavior feeds back into the larger record of the learner's progress.  The original solutions to this problem developed standards such as the ADL SCORM and IMS Global Common Cartridge formats, which essentially allowed an LMS to act as a "web player" for the object. Given the relative non-standardization browsers for JavaScript and HTML in the early 2000's, it could be argued that approach made sense at that time. Unfortunately, these approaches struggled significantly to accommodate adaptive or highly-dynamic content meaningfully (e.g., intelligent tutoring systems and simulations).

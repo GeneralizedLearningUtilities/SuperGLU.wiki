@@ -117,7 +117,7 @@ In general, the reference implementation is meant to be fairly straightforward t
 * JavaScript: You should be able to copy and paste the JavaScript imports and `<script>` declarations into any existing HTML page. 
 * HTML: You can also safely delete or omit any of the existing HTML in the `<body>` tags.  
 * `onClickTheOnlyButton`: You will want to remove the `onClickTheOnlyButton` function and replace it with your own function and associated event that calls this (e.g., when an activity completes)
-* 'calculateScore`: This function will need to be replaced with a function that calculates an actual score for the learner, based on their performance on the activity. This should return a float value in [0,1], or `null` if no valid score could be calculated.
+* `calculateScore`: This function will need to be replaced with a function that calculates an actual score for the learner, based on their performance on the activity. This should return a float value in [0,1], or `null` if no valid score could be calculated.
 
 ### Frame Name
 The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While this is not absolutely necessary, depending on the Parent configuration, this should be considered as an important consideration to ensure that messages are processed properly by the parent. 

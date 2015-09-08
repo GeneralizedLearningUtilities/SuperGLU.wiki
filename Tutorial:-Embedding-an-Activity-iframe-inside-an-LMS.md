@@ -29,11 +29,17 @@ You can change the score and press the button, which will submit the score. The 
 You have now submitted a score from the internal frame, based on your behavior.  I hope you gave yourself a good score, because this will go on your permanent record! Just kidding. Actually, because the Parent.html page has no server associated with it, this score is not recorded. In a real life application, the LMS or other learning environment would log this score in their database for later display and analysis.
 
 Clicking the button calls: 
+
     var onClickTheOnlyButton = function(){
-        var score = parseFloat(document.getElementById("MyScore").value);
+        var score = calculateScore();
         SIMPLE_ACTIVITY_SERVICE.sendCompletedMessage(score);
         HEARTBEAT_SERVICE.stop();
     };
+
+    var calculateScore = function(){
+        return parseFloat(document.getElementById("MyScore").value);
+    };
+
 Two services are called during this function (`SIMPLE_ACTIVITY_SERVICE` and `HEARTBEAT_SERVICE`). One sends a score and one shuts off the heartbeat for the activity, indicating that it is done.  The `SIMPLE_ACTIVITY_SERVICE` is also responsible for sending the `Loaded` message.
 
 ## Messages Sent by the Child Frame
@@ -93,11 +99,17 @@ In this example, we have taken much of the information from the URL parameters. 
 ## Setting up a Real-Life Child Activity
 It is not hard to adapt this to other systems. A key part of using this in real life is to identify the specific needs for the page that will act as the parent.  This includes:
 
+0. Libraries: Integrating HTML and JS from ChildWindow.html with your own page
 1. Frame Name: What name is the parent page using to refer to your frame?
 2. URL Parameters: What data they will pass to your page to use?
-3. Messages: Are they looking for the three types of messages outlined here, or are there more?
-4. Message Triggers: What events will cause the `Loaded` and `Completed` messages to be sent?
-5. Scoring: How will your calculate a score for your activity?
+3. Messages and Triggers: Are they looking for the three types of messages outlined here, or are there more? What events will cause the `Loaded` and `Completed` messages to be sent?
+
+### Libraries and Integration
+In general, the reference implementation is meant to be fairly straightforward to drop in to an existing HTML page that you control.  The following elements should be paid attention to.
+* JavaScript: You should be able to copy and paste the JavaScript imports and `<script>` declarations into any existing HTML page. 
+* HTML: You can also safely delete or omit any of the existing HTML in the `<body>` tags.  
+* `onClickTheOnlyButton`: You will want to remove the `onClickTheOnlyButton` function and replace it with your own function and associated event that calls this (e.g., when an activity completes)
+* 'calculateScore`: This function will need to be replaced with a function that calculates an actual score for the learner, based on their performance on the activity. This should return a float value in [0,1], or `null` if no valid score could be calculated.
 
 ### Frame Name
 The Parent page needs to know what to call the child page (and vice versa). By default for this implementation, these are called `MainPostingGateway` for the Parent frame and `"ActivityFrame"` for the Child frame. While this is not absolutely necessary, depending on the Parent configuration, this should be considered as an important consideration to ensure that messages are processed properly by the parent.
@@ -107,9 +119,16 @@ You will need URL parameters that, at a minimum, give you a unique ID or other n
 
      actor = getParameterByName('student')
 
-You will also want to add any extra URL parameters that might be important to record as context to the message, such as the lines `context['classId'] = getParameterByName('class');`.  Likewise, you will want to delete any lines that store context taken using `getParameterByName` that will never be part of your child activity URL.
+You will also want to add any extra URL parameters that might be important to record as context to the message, such as the lines:
 
-### Messages
+    context['classId'] = getParameterByName('class');`.  
+
+Likewise, you will want to delete any lines that store context taken using `getParameterByName` that will never be part of your child activity URL. Finally, if you are already using libraries that can retrieve URL parameters (e.g., jquery and others), you may wish to use those instead of the simple getParameterByName function provided.
+
+### Messages and Triggers
+The three message types (Loaded, Heartbeat, and Completed). are noted above.  However, the generic messaging format can send a variety of messages that other services may wish to transmit or consume. For those messages, you will need to consult system/service-specific documentation.
+
+In either case, for your Child frame, you will need to hook in the correct times for the `Loaded' and `Completed` messages to be sent.  Using the linked reference implementation, you can continue to send this at the end of the window.onload function, in many cases. 
 
 ## Rationale for this Example
 A common issue for learning management systems (LMS) and other learning environments is that it is hard to embed arbitrary web resources whose scores and behavior feeds back into the larger record of the learner's progress.  The original solutions to this problem developed standards such as the ADL SCORM and IMS Global Common Cartridge formats, which essentially allowed an LMS to act as a "web player" for the object. Given the relative non-standardization browsers for JavaScript and HTML in the early 2000's, it could be argued that approach made sense at that time. Unfortunately, these approaches struggled significantly to accommodate adaptive or highly-dynamic content meaningfully (e.g., intelligent tutoring systems and simulations).

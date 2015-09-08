@@ -6,23 +6,25 @@ Hardware Needed for Real-Life Use: A web server able to host static files for HT
 
 ## Running and Understanding the Example
 This example can be tested easily.  First, download the source code from the GIT repository.  Since this example depends only on JavaScript, it can be run directly on any machine with a modern browser, without any additional installation.
+
 1. Download the source code as a <a href="https://github.com/GeneralizedLearningUtilities/SuperGLU/archive/master.zip">zip file</a> or through a git pull.
 2. Navigate to <download location>/SuperGLU/Examples/SimpleParentChildHTML
 3. Open "Parent.html"
 
 When you open this page, it will have three main states, from the standpoint of the Parent page.  These states are each associated with a specific message:
+
 1. `Loaded` Message - Waiting for the child page activity to be `Loaded`
-2. `Heartbeat` Messages - Monitoring that the child page has not failed or broken during the activity, by monitoring a heartbeat message. 
-3. `Completed` Message - Receiving a message that the child page activity is `Completed` and has some score.
+1. `Heartbeat` Messages - Monitoring that the child page has not failed or broken during the activity, by monitoring a heartbeat message. 
+1. `Completed` Message - Receiving a message that the child page activity is `Completed` and has some score.
 
 You should now see a page that looks like:
-![Waiting for Activity to Finish](http://postimg.org/image/bq7zta2s3/)
+![Waiting for Activity to Finish](http://s5.postimg.org/mr34yav13/Super_GLU_Waiting_For_Activity.png)
 
-There is actually a loading screen that is shown before this, but it typically goes so quickly that you will not see it.  It looks as followed:
-![Waiting to Load](http://postimg.org/image/kwlp2timr/)
+There is actually a loading screen that is shown before this, but it typically goes so quickly that you will not see it.  It looks as followed (may look slightly different from your version):
+![Waiting to Load](http://s5.postimg.org/olfzg1i1j/Super_GLU_Loading_Page.png)
 
 You can change the score and press the button, which will submit the score. The page should then look like:
-![Activity Done and Score Displayed](http://s5.postimg.org/vku1fehzr/Super_GLU_Done_Activity.png)
+![Activity Done and Score Displayed](http://s5.postimg.org/bg0h9xo5z/Super_GLU_Done_Activity.png)
 
 You have now submitted a score from the internal frame, based on your behavior.  I hope you gave yourself a good score, because this will go on your permanent record! Just kidding. Actually, because the Parent.html page has no server associated with it, this score is not recorded. In a real life application, the LMS or other learning environment would log this score in their database for later display and analysis.
 

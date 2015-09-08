@@ -87,7 +87,7 @@ The first one sends the score out, so that it can be recorded.  This is done usi
         self.sendMessage(msg);
    };
 
-This function creates a message with the score (`SuperGLU.Messaging.Message`), and then sends it (`self.sendMessage`).  Each message is in the form `Message(actor, verb, object, result, speechAct, context)`.  This is called the `Completed' message.  All messages will be named after their verb, which is the second parameter. You will notice that the parameters for the `Completed` message are:
+This function creates a message with the score (`SuperGLU.Messaging.Message`), and then sends it (`self.sendMessage`).  Each message is in the form `Message(actor, verb, object, result, speechAct, context)`.  This is called the `Completed` message.  All messages will be named after their verb, which is the second parameter. You will notice that the parameters for the `Completed` message are:
 * actor (str): The name or id for the student
 * verb (str): "Completed", because we are saying the student completed this activity
 * object (str): The activity that the student completed.  In this case, it is some `itemId`, like a problem number.
